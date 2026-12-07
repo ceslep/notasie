@@ -13,7 +13,7 @@
   onMount(async () => {
     try {
       const r = await gradesApi.getExcusas(estudiante, periodo)
-      exc = r.excusas; total = r.total
+      if (Array.isArray(r)) { exc = r; total = r.length } else { exc = r.excusas; total = r.total }
     } catch { await Swal.fire({ icon: 'error', text: 'Sin conexion', toast: true }); onClose?.('') }
     setTimeout(() => { if (exc.length === 0) onClose?.('no hay excusas') }, 1000)
   })
